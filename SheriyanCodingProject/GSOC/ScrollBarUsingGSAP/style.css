@@ -1,0 +1,43 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Gilroy';
+    color: white;
+}
+html, body{
+    height: 100%;
+    width: 100%;
+}  
+
+#page1{
+    height: 100%;
+    width: 100%;
+    background-color: rgb(135, 190, 235);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+#page2{
+    height: 100%;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgb(56, 195, 112);
+}
+#page3{
+    height: 100%;
+    width: 100%;
+    background-color: salmon;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+}
+#circle{
+    height: 200px;
+    width: 200px;
+    border-radius: 50%;
+
+    background: linear-gradient(rgb(255, 102, 133), rgb(37, 68, 162))  ;
+}
