@@ -1,0 +1,71 @@
+.scrollComponent {
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+}
+
+.createPostContainer {
+  display: flex;
+  align-items: center;
+  gap: 1.3rem;
+  background: rgb(255, 246, 246);
+  border-radius: 20px;
+  padding: 20px;
+  width: 70%;
+  box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 12px;
+  position: relative;
+}
+
+.uploadButton{
+    position: absolute;
+    right: 0;
+    bottom: -30%;
+    background: rgb(2, 93, 158);
+    color: white;
+    border-radius: 10px;
+    padding-inline: 1.2rem;
+    padding-block: 0.8rem;
+}
+
+
+.userProfile {
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+}
+
+.createPostContainer > textarea {
+  flex: 1;
+  border: none;
+  outline: none;
+  resize: none;
+  padding: 10px;
+  font-family: inherit;
+  font-size: 14px;
+  min-height: 40px;
+  max-height: 120px;
+  border-radius: 10px;
+}
+
+.Fab {
+  background: rgb(0, 59, 130);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.Fab:hover {
+  background: rgb(0, 45, 100);
+}
+
+.Fab > svg {
+  width: 20px;
+  height: 20px;
+  color: white;
+}

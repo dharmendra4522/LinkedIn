@@ -1,6 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { reset } from "../authReducer";
-import { getAllPost } from "../../action/postAction";
+import { getAllPost, createPost } from "../../action/postAction";
 
 
 
@@ -39,6 +39,21 @@ const postslice = createSlice({
                 state.isLoading = false;
                 state.isError = true;
                 state.message = action.payload
+            })
+            .addCase(createPost.pending, (state) => {
+                state.isLoading = true;
+                state.message = "Creating post..."
+            })
+            .addCase(createPost.fulfilled, (state, action) => {
+                state.isLoading = false;
+                state.isError = false;
+                state.message = action.payload;
+                // Optionally refresh posts after creating
+            })
+            .addCase(createPost.rejected, (state, action) => {
+                state.isLoading = false;
+                state.isError = true;
+                state.message = action.payload;
             })
             
     }

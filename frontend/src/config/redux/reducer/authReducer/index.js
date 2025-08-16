@@ -1,28 +1,37 @@
 import { createSlice } from '@reduxjs/toolkit';
-import { getAboutUser, loginUser, registerUser } from '../../action/authAction';
+import { getAboutUser, getAllUsers, loginUser, registerUser } from '../../action/authAction';
 
 const initialState = {
-    user: [],
+    user: undefined,
     isError: false,
     isSuccess: false,
     isLoading: false,
     loggedIn: false,
     message: "",
+    isTokenThere: false,
     profileFetched: false,
     connections: [],
-    connectionRequest: []
+    connectionRequest: [],
+    all_users: [],
+    all_profiles_fetched: false
 };
 
 const authSlice = createSlice({
     name: "auth",
     initialState,
     reducers: {
-        rest: () => initialState,
+        reset: () => initialState,
         handleLoginUser: (state) => {
             state.message = "hello";
         },
         emptyMessage: (state) =>{
             state.message = ""
+        },
+        setTokenIsThere: (state) => {
+            state.isTokenThere = true;
+        },
+        setTokenIsNotThere: (state) => {
+            state.isTokenThere = false;
         }
     },
     extraReducers: (builder) => {
@@ -51,7 +60,7 @@ const authSlice = createSlice({
                 state.isLoading = false;
                 state.isError = false;
                 state.isSuccess = true;
-                state.loggedIn = true;
+                state.loggedIn = false;
                 state.message = {
                     message: "Registration is Successfull, Please login in"
                 };
@@ -66,10 +75,17 @@ const authSlice = createSlice({
                 state.isError = false;
                 state.profileFetched = true;
                 state.user = action.payload.profile;
-            });
+            })
+            .addCase(getAllUsers.fulfilled, (state, action) => {
+                state.isLoading = false;
+                state.isError = false;
+                state.all_profiles_fetched = true;
+                state.all_users = action.payload.profiles
+            })
+
     }
 });
 
-export const {rest, emptyMessage} = authSlice.actions;
+export const {reset, emptyMessage, setTokenIsThere, setTokenIsNotThere } = authSlice.actions;
 
 export default authSlice.reducer;

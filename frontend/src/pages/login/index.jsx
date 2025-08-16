@@ -24,17 +24,24 @@ function LoginComponent() {
     if (authState.loggedIn) {
       router.push("/dashboard");
     }
-  }, [authState.loggedIn]);
+  }, [authState.loggedIn, router]);
 
   useEffect(()=>{
     if(localStorage.getItem("token")){
       router.push("/dashboard")
     }
-  })
+  }, [])
 
   useEffect(() => {
     dispath(emptyMessage());
-  }, [userLoginMethod]);
+  }, [userLoginMethod, dispath]);
+
+  // Switch to login form after successful registration
+  useEffect(() => {
+    if (authState.isSuccess && !authState.loggedIn && authState.message?.message?.includes("Registration is Successfull")) {
+      setUserMethod(true); // Switch to login form
+    }
+  }, [authState.isSuccess, authState.loggedIn, authState.message]);
 
   const handleRegister = () => {
     console.log("registring..");

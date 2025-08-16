@@ -220,7 +220,9 @@ export const updateProfileData = async (req, res) => {
 
 export const getAllUserProfile = async (req, res) => {
     try {
-        const profiles = await Profile.find().populate('userId', 'name username email profilePicture');
+        const profiles = await Profile.find({ userId: { $exists: true, $ne: null } })
+            .populate('userId', 'name username email profilePicture')
+            .then(profiles => profiles.filter(profile => profile.userId && profile.userId.name));
         return res.json({ profiles })
     } catch (error) {
         return res.status(500).json({ message: error.message })
